@@ -60,7 +60,7 @@ terminal (sed, python) não disparam o gancho: aí rode o script à mão.
 ## Dados (não quebrar!)
 
 Ficam no aparelho: IndexedDB `caderninho` → store `kv` → chave `caderninho-v1`
-(se falhar, `localStorage['caderninho-v1']`). Com conta, também sobem para ela (veja "Guardar na conta"). Formato:
+(se falhar, `localStorage['caderninho-v1']`). Entrando com o Google, também vão para a planilha no Drive (veja "Minha conta"). Formato:
 
 ```js
 { produtos: [{id, nome, preco, custo, foto /* dataURL jpeg 480px */, ativo}],
@@ -109,7 +109,7 @@ Ficam no aparelho: IndexedDB `caderninho` → store `kv` → chave `caderninho-v
   do celular (Drive, WhatsApp); `montarPlanilha()` monta o arquivo para os dois botões.
 - Mudou o modelo (linhas, colunas, abas)? Confira `montarPlanilha()` e `trazerPlanilha()`. O Meu Mês é achado pelo
   texto da coluna B (`achar()`), as listas pelas linhas fixas (5 até o fim de cada aba).
-- Testar: `node testes/planilha.test.js` (veja "Testar" abaixo).
+- Testar: `node testes/planilha.test.cjs` (veja "Testar" abaixo).
 
 ## Mais sobre os dados
 
@@ -119,58 +119,34 @@ Ficam no aparelho: IndexedDB `caderninho` → store `kv` → chave `caderninho-v
   (`ajustes` só nas cópias novas; ao recuperar uma cópia sem ele, o nome do negócio atual fica).
   Qualquer mudança de formato precisa continuar lendo dados e cópias antigas.
 
-## Conta e assinatura
+## Minha conta: Google e a planilha no Drive (02/12/2026)
 
-- **A conta é obrigatória.** Sem conta, sem teste grátis válido e sem pagamento vigente, `render()` mostra o "portão"
-  (`vPortao()`, `<section id="portao" data-estado="entrar|codigo|conferindo|assinar">`) no lugar do caderninho e o
-  `<body>` ganha a classe `trancado` (some o rodapé). Os dados do caderninho nunca são apagados por isso.
-- Regra: **3 dias grátis** a partir da criação da conta. Depois, a pessoa escolhe um pagamento único no Checkout Pro,
-  por Pix ou cartão, sem informar e-mail para o pagamento e sem cobrança automática. O plano **mensal** vale 30 dias:
-  R$ 14,90 na primeira compra mensal aprovada da conta, depois R$ 19,90. O plano **anual** vale 12 meses (365 dias)
-  por R$ 149,90. A promoção mensal volta se a compra que a consumiu for estornada. Os preços ficam em `planos`
-  (`mensal`, `mensal_promo`, `anual`); as compras e suas validades ficam em `compras`. `registrar_compra()` registra
-  cada `payment_id` de forma idempotente. O prazo de cada compra começa no maior entre agora, o fim do teste grátis e
-  a validade mais distante das compras aprovadas, então os pagamentos somam.
-  As telas usam `cartoesPlanos()`, `telaAssinar()` e `precos()`. O servidor decide o acesso: `minha_situacao()` devolve
-  `agora`, `teste_ate`, `pago_ate`, `plano`, `liberado_ate` e preços. O app usa `pago_ate` e `plano` para mostrar o
-  plano e sua validade.
-- Tudo no bloco "minha conta e assinatura" de `app/index.html`. Cliques `conta*`, `assin*` e `teste*` vão para
-  `acaoConta()`. `estadoConta()` diz em que pé está; `verificarAcesso(viaMP)` pergunta ao servidor e só redesenha
-  se o estado mudou (para não apagar uma venda sendo digitada). Aviso no Resumo: `bannerAssinatura()`.
-- Servidor em `supabase/`: `assinatura` cria uma preferência do Checkout Pro e devolve `init_point`; `conferir` consulta
-  o Mercado Pago pelo `payment_id` e pelas referências de mensal e anual da conta. `mp-webhook` recebe avisos em
-  `notification_url` e busca o pagamento em `GET /v1/payments/{id}` com o token da aplicação. Não valida HMAC: o aviso
-  não é prova de pagamento; a função confere no Mercado Pago a referência, a moeda, o valor e o status antes de chamar
-  `registrar_compra()`. A migração `202611050001_pagamento_unico.sql` muda os planos aceitos em `compras`, substitui
-  `registrar_compra()` e faz `minha_situacao()` calcular o acesso por teste grátis e compras aprovadas. A tabela
-  `assinaturas` antiga permanece no banco, mas não participa desse cálculo. Veja também `docs/conta.md` e
-  `docs/assinatura.md`.
-- `CONTA_URL` / `CONTA_CHAVE` (chave **pública**, nunca a `service_role`). **Vazios = MODO DE TESTE**: o objeto
-  `teste` faz o papel do servidor (mesmas regras, contas em `localStorage['caderninho-teste']`), aparece o botão 🧪
-  no alto com o painel (passar 1 dia, fim do teste grátis, passar 1 mês e apagar contas de teste) e o pagamento é de
-  mentira. Cada aprovação de teste soma 30 ou 365 dias depois do fim do teste grátis. Preencheu os dois, o modo de
-  teste some sozinho.
-- Mudou uma regra de acesso? Mude nos 3 lugares: `minha_situacao()` (SQL), `calcularLiberadoAte()`
-  (`supabase/functions/_shared/assinatura.mjs`) e `teste.situacao()` (app).
-
-## Conta que não cai e guardar na conta (02/11/2026)
-
-- **A entrada na conta nunca cai por falta de internet**, servidor fora do ar, demora ou relógio errado. `tokenValido()`
-  só sai da conta com erro definitivo do servidor (`SAIU`) e depois de `adotarGuardada()` (outra janela pode ter
-  renovado). `logado()` renova e repete uma vez quando o servidor recusa o token (`jwt_vencido`). `chamar()` desiste em
-  15 s (`espera`). Mensal ativa vencida sem internet: `FOLGA_SEM_REDE` (7 dias). Não quebre isso: rode o teste abaixo.
-- **Vários celulares:** o objeto `sync` (bloco "guardar na conta" de `app/index.html`) sobe o que mudou e desce o que os
-  outros mudaram, por registro (`registrosLocais()`, `aplicarRegistro()`, `impressao()`). `salvar()` chama
-  `sync.mudou()`; o que veio de outro celular grava com `gravarLocal()` (sem subir de novo). Coleção nova nos dados?
-  Inclua em `registrosLocais()`, `aplicarRegistro()`, `COLECOES` e na lista da função `sincronizar` (SQL).
-  Explicação completa: `docs/sincronizar.md`. Na tela é "Guardado na sua conta", nunca "sincronizar".
-- Outra conta no mesmo celular: `sync.prepararDono()` guarda as contas da anterior em `caderninho-v1@<id>`.
+- **O app é grátis.** Não há mais conta própria, assinatura, teste grátis, portão nem modo de teste 🧪 (o Supabase e o
+  Mercado Pago saíram; o projeto do Supabase que existia não é usado). Entrar é opcional: sem entrar, tudo fica só no celular.
+- "Minha conta" = **Entrar com o Google** (Google Identity Services, fluxo de token, escopo só `drive.file`). O app cria
+  no Drive da pessoa a pasta "Caderninho de Fiado" com a Planilha Google (as abas do modelo) e um JSON com todos os dados
+  (fotos inclusive). Outro celular: entra com o mesmo Google e o app acha a planilha mais recente
+  (`appProperties` `caderninho=planilha`) e traz tudo. Passo a passo e funcionamento: `docs/google.md`.
+- Tudo no bloco "minha conta: entrar com o Google" de `app/index.html`. Cliques `conta*` vão para `acaoConta()`.
+  `GOOGLE_CLIENT_ID` vazio = "Minha conta" diz "Em breve" e o app funciona só no celular. Por enquanto é o ID do Selah.
+- **Ida e volta com a planilha** (objeto `sync`): `salvar()` chama `sync.mudou()` (manda 2,5 s depois); a cada 30 s,
+  ao voltar para o app e quando a internet volta, `sync.agora()` confere a versão da planilha. Um ciclo baixa a planilha
+  (`.xlsx`) e o JSON, `registrosDaPlanilha()` lê as linhas, `aplicarDaPlanilha()` passa para os dados o que a pessoa
+  mudou na planilha desde a `base` guardada no JSON, `juntar()` junta com o celular (registro por registro, com
+  `registrosDe()`/`impressao()`; mudou dos dois lados, vale o do celular) e, se mudou, reescreve a planilha
+  (`montarPlanilha({google:true})`, mesmo arquivo e mesmo link) e o JSON.
+- Na planilha do Google, além dos códigos de Vendas K, Recebi G e Acertos G, **Clientes K e Produtos Q** levam o id
+  do app (colunas escondidas, só com `google:true`). Linha sem código = escrita na planilha (vira registro novo).
+  Mudou colunas do modelo? Confira `montarPlanilha()`, `registrosDaPlanilha()` e `aplicarDaPlanilha()`.
+- Coleção nova nos dados? Inclua em `registrosDe()`/`porRegistro()` e, se for para a planilha, nos três acima.
+- Outra conta do Google no mesmo celular: `sync.prepararDono()` guarda as contas da anterior em `caderninho-v1@<id>`.
+- Na tela é "Guardado na planilha", "Guardar agora", nunca "sincronizar".
 
 ## Publicação
 
 - `.github/workflows/pages.yml` publica a pasta `app/` no GitHub Pages a cada push no ramo principal
   (ou manualmente em Actions → "Publicar o app"). Endereço: https://danielfps.github.io/caderninho-de-fiado/ (repositório Danielfps/caderninho-de-fiado)
-- Aberto dentro do Instagram, Facebook, Threads ou TikTok (`navegadorSocial()`), o app não instala: `passoInstalar()` mostra como abrir no Chrome ou no Safari.
+- Aberto dentro do Instagram, Facebook, Threads ou TikTok (`navegadorSocial()`), o Google não deixa entrar: `abrirNoNavegador()` mostra como abrir no Chrome ou no Safari.
 - `app/sw.js` guarda os arquivos para funcionar offline e busca a versão nova em segundo plano
   (aparece na próxima abertura). Ao adicionar ou renomear arquivos do app, atualize a lista `ARQUIVOS`
   e troque `VERSAO` em `app/sw.js`.
@@ -181,15 +157,11 @@ Ficam no aparelho: IndexedDB `caderninho` → store `kv` → chave `caderninho-v
 dá para testar o fluxo (cadastrar produto → anotar venda, com produto e valor digitado → receber pagamento →
 conferir Resumo) num celular emulado (`devices['Pixel 7']`).
 
-- **Conta e pagamento:** `node testes/conta.test.mjs` (Playwright + Chromium ficam em `testes/node_modules`; se faltar,
-  `cd testes && npm i @playwright/test && npx playwright install chromium`). Roda o app no modo de teste num Pixel 7:
-  navegador social no Android e iPhone, criar conta, teste grátis, fim dos 3 dias, escolher plano, pagamento de teste
-  avulso, vencimento mensal, sair e entrar e volta com `payment_id`. Tira prints em `testes/prints/`. Tem que dar 0
-  falha. Servidor: `node --test testes/assinatura.test.mjs`.
-- **Vários celulares, sem internet, planos:** `node testes/sincronizar.e2e.mjs` (dois celulares contra o Supabase de
-  mentira `testes/supabase-falso.mjs`, que roda as migrações de verdade no PGlite). Tem que dar 0 falha.
-  SQL e servidor: `node --test testes/sincronizar.test.mjs testes/supabase-falso.test.mjs testes/assinatura.test.mjs`.
-- **Planilha:** `node testes/planilha.test.js` (com o servidor acima rodando; usa LibreOffice e openpyxl, via
+- **Google e a planilha no Drive:** `node testes/google.e2e.mjs` (Playwright e openpyxl; o Google e o Drive são de
+  mentira, interceptados com `context.route`, e a pessoa mexendo na planilha é o openpyxl via `testes/google_planilha.py`).
+  Entrar, criar a planilha, venda nova indo para a planilha, linha corrigida/nova/apagada voltando para o app, celular
+  novo trazendo tudo (com e sem o JSON), planilha apagada, entrada vencida e sair. Tem que dar 0 falha.
+- **Planilha:** `node testes/planilha.test.cjs` (com o servidor acima rodando; usa LibreOffice e openpyxl, via
   `testes/planilha_xlsx.py`). Traz a planilha original para um app vazio, mexe nos custos pelo app (preço de
   material, perdas, salário, compra pronta, preço sugerido, venda, apagar material, conta nova), baixa, mexe no
   Excel e traz de volta. Em cada etapa compara tudo o que o app mostra com o que o LibreOffice calcula no arquivo.

@@ -117,10 +117,29 @@ Ela agora faz parte do app (`app/planilha-modelo.xlsx`):
 - Feito em equipe: Claude (app, orquestração, teste de ponta a ponta), Codex (servidor, SQL testado no PGlite,
   Supabase de mentira para os testes), subagentes (desenho do Mercado Pago e pesquisa de preços).
 
+## Grátis, com a conta do Google e a planilha no Drive (02/12/2026)
+
+- Pedido do Daniel: o app do fiado fica **totalmente grátis** (sem pagamento) e usa o mesmo caminho do Selah:
+  entrar com a conta do Google e guardar a planilha no Drive da própria pessoa; o que for digitado na planilha
+  aparece no app; quem entra com o Google num celular novo tem tudo de volta a partir da planilha mais recente.
+- Saíram a conta própria (Supabase), os 3 dias grátis, os planos do Mercado Pago, o portão e o modo de teste 🧪,
+  com o servidor (`supabase/`), os testes e os guias deles (`docs/conta.md`, `docs/assinatura.md`,
+  `docs/sincronizar.md`). Entrar é opcional; sem entrar, tudo fica no celular como antes.
+- Entrou "Minha conta" com **Entrar com o Google** (escopo `drive.file`). A primeira vez cria no Drive a pasta
+  "Caderninho de Fiado" com a Planilha Google e um arquivo com os dados do app. Daí em diante a planilha vai e volta:
+  linha corrigida, nova ou apagada na planilha muda o app. Por enquanto usa o projeto do Google Cloud do Selah.
+  Passo a passo e funcionamento: `docs/google.md`. Teste: `node testes/google.e2e.mjs`.
+- Em 02/11 a ponte entre celulares tinha ficado na conta (e a planilha só como cópia) por medo de perder fórmulas com
+  dois celulares escrevendo; agora o app sempre reescreve a planilha inteira a partir do modelo (as fórmulas voltam)
+  e só lê dela as colunas de preencher, comparando com como ela estava quando o app escreveu.
+
 ## Falta fazer
 
 - [x] Deixar o repositório público e ligar o GitHub Pages (29/10/2026).
 - [ ] Abrir o endereço no celular e instalar.
 - [ ] Se já tinha contas na versão de teste, passar para o app novo pela cópia de segurança.
 - [x] Decidir o preço da assinatura (02/11/2026: 14,90 no 1º mês, 19,90/mês, 149,90/ano).
-- [ ] Ligar Supabase e Mercado Pago (`docs/conta.md` e `docs/assinatura.md`) e testar com usuários de teste do Mercado Pago.
+- [x] ~~Ligar Supabase e Mercado Pago~~ (02/12/2026: o app ficou grátis, sem conta própria).
+- [ ] No projeto do Google Cloud do Selah: acrescentar o endereço do Caderninho e publicar a tela de consentimento (`docs/google.md`).
+- [ ] Testar de verdade com uma conta do Google (lista no fim de `docs/google.md`).
+- [ ] Antes de abrir para clientes: projeto do Google só do Caderninho (para a janela do Google dizer "Caderninho").
