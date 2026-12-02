@@ -4,7 +4,7 @@
 
    Rodar (precisa de Playwright, LibreOffice e openpyxl, que o ambiente do Claude Code já tem):
      cd app && python3 -m http.server 8000 &
-     node testes/planilha.test.js
+     node testes/planilha.test.cjs
 */
 const {chromium,devices}=require('playwright');
 const {execFileSync}=require('child_process');
@@ -66,7 +66,7 @@ const COLUNA={'Custo por unidade (materiais e perdas)':'G','Seu tempo e contas p
   }
   async function baixar(nome){await aba('resumo');const[d]=await Promise.all([p.waitForEvent('download'),p.click('[data-act=baixarPlanilha]')]);
     const f=path.join(TMP,nome);await d.saveAs(f);return f}
-  async function trazer(arq){await p.setInputFiles('#planArq',arq);await p.waitForSelector('text=Trazer a planilha para o app?');
+  async function trazer(arq){await p.setInputFiles('#planArq',arq);await p.waitForSelector('text=/Trazer (a planilha para o app|o histórico da planilha)\?/');
     const t=await texto('#sheetBody');await p.click('[data-act=sim]');await p.waitForSelector('text=Planilha trazida');return t}
 
   console.log('\n1) Trazer a planilha original (com os exemplos) para um app vazio');

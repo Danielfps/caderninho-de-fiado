@@ -1,166 +1,140 @@
-# Graph Report - caderninho-dos-doces  (2026-11-04)
+# Graph Report - caderninho-dos-doces  (2026-12-02)
 
 ## Corpus Check
-- 34 files · ~48,475 words
+- 17 files · ~34,594 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .webmanifest 1, .toml 1)
+- Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .webmanifest 1)
 
 ## Summary
-- 440 nodes · 921 edges · 23 communities (20 shown, 3 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 63 edges (avg confidence: 0.93)
+- 310 nodes · 602 edges · 17 communities (15 shown, 2 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 46 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
 - index.html
-- acaoConta
-- servidor.ts
-- sincronizar.e2e.mjs
-- trazerPlanilha
-- planilha.test.js
+- google.e2e.mjs
+- render
+- planilha.test.cjs
 - pages.yml
-- Vários celulares na mesma conta (e a conta que não cai sem internet)
 - ciclo
-- supabase-falso.mjs
-- criarSupabaseFalso
-- agora
-- conta.test.mjs
+- aplicarDaPlanilha
 - planilha_xlsx.py
+- montarPlanilha
 - Histórico do projeto
 - planilha-modelo_65cae2ee.md
-- package.json
+- Parte B: vários celulares (sincronização)
 - Caderninho — controle de fiado
 - Termos de Uso e Política de Privacidade do Caderninho de Fiado
-- Aviso: o computador foi desligado no fim do trabalho (noite de 02/11/2026)
-- Roteiro de teste do Caderninho
+- package.json
 - sw.js
 - graphify.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `abrir()` - 33 edges
-2. `acaoConta()` - 32 edges
-3. `render()` - 25 edges
-4. `toast()` - 18 edges
-5. `criarSupabaseFalso()` - 18 edges
-6. `trazerPlanilha()` - 16 edges
-7. `verificarAcesso()` - 15 edges
-8. `hoje()` - 14 edges
-9. `saldo()` - 13 edges
-10. `fechar()` - 13 edges
+1. `abrir()` - 20 edges
+2. `render()` - 18 edges
+3. `montarPlanilha()` - 16 edges
+4. `hoje()` - 15 edges
+5. `ciclo()` - 15 edges
+6. `trazerPlanilha()` - 15 edges
+7. `saldo()` - 13 edges
+8. `toast()` - 12 edges
+9. `Histórico do projeto` - 12 edges
+10. `prepararDono()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `App (Claude)` --references--> `salvar()`  [INFERRED]
   docs/plano-2026-11-02.md → app/index.html
 - `Servidor (Esquadro): `supabase/migrations/202611020001_sincronizar.sql`` --references--> `desde()`  [INFERRED]
   docs/plano-2026-11-02.md → app/index.html
+- `Parte C: planos` --references--> `criar()`  [INFERRED]
+  docs/plano-2026-11-02.md → app/index.html
 - `Como é feito` --references--> `parseMoney()`  [INFERRED]
   CLAUDE.md → app/index.html
-- `Como funciona por dentro` --references--> `salvar()`  [INFERRED]
-  docs/sincronizar.md → app/index.html
-- `Antes de tudo: consulte o Graphify (mapa do código)` --references--> `saldo()`  [INFERRED]
+- `Dados (não quebrar!)` --references--> `completar()`  [INFERRED]
   CLAUDE.md → app/index.html
 
 ## Import Cycles
 - None detected.
 
-## Communities (23 total, 3 thin omitted)
+## Communities (17 total, 2 thin omitted)
 
 ### Community 0 - "index.html"
-Cohesion: 0.06
-Nodes (70): abrir(), abrirReceita(), aplicarPlanilha(), atualizarSyncNaTela(), bannerAssinatura(), blocoInstalar(), blocoOutroCelular(), calcProd() (+62 more)
+Cohesion: 0.08
+Nodes (51): abrir(), abrirConta(), abrirReceita(), agora(), aplicarPlanilha(), atualizarSyncNaTela(), blocoInstalar(), calcProd() (+43 more)
 
-### Community 1 - "acaoConta"
-Cohesion: 0.11
-Nodes (42): abrirConta(), acaoConta(), atualizarPerfil(), atualizarUsuario(), carregarPreco(), cartoesPlanos(), chamar(), codigoErro() (+34 more)
+### Community 1 - "google.e2e.mjs"
+Cohesion: 0.07
+Nodes (22): agora(), aqui, celular(), chamadas, { chromium, devices }, drives, errosPagina, { expect } (+14 more)
 
-### Community 2 - "servidor.ts"
-Cohesion: 0.19
-Nodes (22): isUuid(), lerNotificacaoPagamento(), lerReferencia(), pagamentoValido(), referenciaDaConta(), buscarPagamento(), consultarPagamentos(), estadosDeEstorno (+14 more)
-
-### Community 3 - "sincronizar.e2e.mjs"
-Cohesion: 0.10
-Nodes (19): abrirCliente(), aqui, conta1, conta2, conta3, criarConta(), deve(), entrar() (+11 more)
-
-### Community 4 - "trazerPlanilha"
+### Community 2 - "render"
 Cohesion: 0.12
-Nodes (24): abasDoZip(), aplicarImportacao(), baixarBlob(), baixarPlanilha(), crc32(), dataDe(), fazerZip(), folha() (+16 more)
+Nodes (29): acaoConta(), atualizarPerfil(), completar(), depoisDeEntrar(), desde(), entrarPeloNavegador(), fechar(), iniciais() (+21 more)
 
-### Community 5 - "planilha.test.js"
+### Community 3 - "planilha.test.cjs"
 Cohesion: 0.11
 Nodes (17): {chromium,devices}, clientesApp(), COLUNA, comparar(), {execFileSync}, fs, horaApp(), irMes() (+9 more)
 
-### Community 6 - "pages.yml"
+### Community 4 - "pages.yml"
 Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, name, url, jobs, publicar, name (+15 more)
 
-### Community 7 - "Vários celulares na mesma conta (e a conta que não cai sem internet)"
-Cohesion: 0.09
-Nodes (19): Configuração, Falta confirmar em produção, Pagamentos do Caderninho, Testes automatizados, App (Claude), Decisão: por que a ponte é o servidor da conta, e não a planilha do Google, Parte A: conta que não cai (app), Parte B: vários celulares (sincronização) (+11 more)
+### Community 5 - "ciclo"
+Cohesion: 0.16
+Nodes (20): abrirIDB(), acharPlanilha(), baixarXlsx(), carregar(), carregarGis(), carregarMeta(), ciclo(), criar() (+12 more)
 
-### Community 8 - "ciclo"
+### Community 6 - "aplicarDaPlanilha"
+Cohesion: 0.12
+Nodes (19): aplicarDaPlanilha(), canon(), guardarToken(), impressao(), juntar(), porRegistro(), registrosDe(), voltouDoGoogle() (+11 more)
+
+### Community 7 - "planilha_xlsx.py"
 Cohesion: 0.19
-Nodes (20): abrirIDB(), adotarGuardada(), aparelho(), aplicarRegistro(), canon(), carregar(), carregarMeta(), ciclo() (+12 more)
+Nodes (8): editar(), ler(), valor(), editar(), linha(), recalcular(), valores(), vazia()
 
-### Community 9 - "supabase-falso.mjs"
+### Community 8 - "montarPlanilha"
+Cohesion: 0.24
+Nodes (16): abasDoZip(), aplicarImportacao(), baixarBlob(), baixarPlanilha(), crc32(), dataDe(), fazerZip(), folha() (+8 more)
+
+### Community 9 - "Histórico do projeto"
 Cohesion: 0.15
-Nodes (6): como(), raiz, rpc(), usuarios, erro(), raiz
+Nodes (12): Busca e correções (30/10/2026), Como começou (conversa no Claude), Conta obrigatória, 3 dias grátis e assinatura (31/10/2026), Conta que não cai, vários celulares e planos novos (02/11/2026), Falta fazer, Graphify e teste da planilha (31/10/2026), Grátis, com a conta do Google e a planilha no Drive (02/12/2026), Histórico do projeto (+4 more)
 
-### Community 10 - "criarSupabaseFalso"
-Cohesion: 0.24
-Nodes (18): b64(), criarSupabaseFalso(), aprovarAnual(), aprovarMensal(), authDa(), comClaims(), corpo(), decodificar() (+10 more)
-
-### Community 11 - "agora"
-Cohesion: 0.19
-Nodes (17): agora(), aprovar(), conta(), dados(), gravar(), mudar(), mudou(), responder() (+9 more)
-
-### Community 12 - "conta.test.mjs"
-Cohesion: 0.19
-Nodes (11): adicionarClientePeloApp(), aqui, clicarAcaoTeste(), conferirCliente(), errosPagina, fluxo(), iniciarServidor(), passo() (+3 more)
-
-### Community 13 - "planilha_xlsx.py"
-Cohesion: 0.24
-Nodes (5): editar(), linha(), recalcular(), valores(), vazia()
-
-### Community 14 - "Histórico do projeto"
-Cohesion: 0.17
-Nodes (11): Busca e correções (30/10/2026), Como começou (conversa no Claude), Conta obrigatória, 3 dias grátis e assinatura (31/10/2026), Conta que não cai, vários celulares e planos novos (02/11/2026), Falta fazer, Graphify e teste da planilha (31/10/2026), Histórico do projeto, O que foi feito na passagem para o Claude Code (29/10/2026) (+3 more)
-
-### Community 15 - "planilha-modelo_65cae2ee.md"
+### Community 10 - "planilha-modelo_65cae2ee.md"
 Cohesion: 0.18
 Nodes (10): Sheet: Acertos, Sheet: Clientes, Sheet: Início, Sheet: Materiais, Sheet: Meu Mês, Sheet: Produtos, Sheet: Recebi, Sheet: Receitas (+2 more)
 
-### Community 16 - "package.json"
-Cohesion: 0.22
-Nodes (10): @electric-sql/pglite, @playwright/test, devDependencies, @electric-sql/pglite@^0.5.14, @playwright/test@^1.64.1, name, private, scripts (+2 more)
+### Community 11 - "Parte B: vários celulares (sincronização)"
+Cohesion: 0.20
+Nodes (9): App (Claude), Decisão: por que a ponte é o servidor da conta, e não a planilha do Google, Parte A: conta que não cai (app), Parte B: vários celulares (sincronização), Parte C: planos, Plano da noite de 02/11/2026: conta que não cai, vários celulares e planos novos, Registros, Servidor (Esquadro): `supabase/migrations/202611020001_sincronizar.sql` (+1 more)
 
-### Community 17 - "Caderninho — controle de fiado"
+### Community 12 - "Caderninho — controle de fiado"
 Cohesion: 0.25
 Nodes (7): Arquivos, Caderninho — controle de fiado, Instalar no celular, Já usava a versão de teste (no Claude)?, Ligar a publicação (uma vez só), O que ele faz, Testar no computador
 
-### Community 18 - "Termos de Uso e Política de Privacidade do Caderninho de Fiado"
+### Community 13 - "Termos de Uso e Política de Privacidade do Caderninho de Fiado"
 Cohesion: 0.29
 Nodes (6): 1. O que é o aplicativo, 2. Dados guardados e onde ficam, 3. Pagamento e segurança, 4. Valores e período de teste, 5. Cancelamento, Termos de Uso e Política de Privacidade do Caderninho de Fiado
 
-### Community 19 - "Aviso: o computador foi desligado no fim do trabalho (noite de 02/11/2026)"
-Cohesion: 0.40
-Nodes (4): Aviso: o computador foi desligado no fim do trabalho (noite de 02/11/2026), Falta (decisão ou conta do Daniel), O que ficou pronto, Testes que passaram antes de desligar (todos com 0 falha)
+### Community 14 - "package.json"
+Cohesion: 0.33
+Nodes (5): name, private, scripts, google, type
 
 ## Knowledge Gaps
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `brl()` connect `trazerPlanilha` to `sincronizar.e2e.mjs`?**
-  _High betweenness centrality (0.142) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `acaoConta()` (e.g. with `sessao()` and `Conta e assinatura`) actually correct?**
-  _`acaoConta()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Dados (não quebrar!)` connect `index.html` to `render`, `aplicarDaPlanilha`?**
+  _High betweenness centrality (0.211) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `montarPlanilha()` (e.g. with `Minha conta: Google e a planilha no Drive (02/12/2026)` and `Planilha .xlsx (`app/planilha-modelo.xlsx`)`) actually correct?**
+  _`montarPlanilha()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `index.html` be split into smaller, more focused modules?**
-  _Cohesion score 0.05647517039922103 - nodes in this community are weakly interconnected._
-- **Why does `Como é feito` connect `trazerPlanilha` to `index.html`, `acaoConta`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `render()` (e.g. with `Como é feito` and `Conta e assinatura`) actually correct?**
-  _`render()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `acaoConta` be split into smaller, more focused modules?**
-  _Cohesion score 0.11184939091915837 - nodes in this community are weakly interconnected._
-- **Why does `Dados (não quebrar!)` connect `index.html` to `trazerPlanilha`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _Cohesion score 0.07857142857142857 - nodes in this community are weakly interconnected._
+- **Why does `venda()` connect `index.html` to `google.e2e.mjs`?**
+  _High betweenness centrality (0.206) - this node is a cross-community bridge._
+- **Should `google.e2e.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.06543385490753911 - nodes in this community are weakly interconnected._
+- **Why does `desde()` connect `render` to `index.html`, `Parte B: vários celulares (sincronização)`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Should `render` be split into smaller, more focused modules?**
+  _Cohesion score 0.11822660098522167 - nodes in this community are weakly interconnected._

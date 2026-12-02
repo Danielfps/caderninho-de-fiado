@@ -29,12 +29,10 @@ quanto vendeu no mês, quanto já recebeu e o lucro.
 - **Cópia de segurança** — salva em arquivo ou copia o texto para guardar numa conversa do WhatsApp.
 - **Funciona sem internet** depois da primeira vez que abre.
 
-- **Conta e vários celulares:** com a conta, as contas ficam no celular e na conta: entre com o mesmo e-mail e senha
-  em outro celular e tudo aparece lá; perdeu o celular, entra no novo e tudo volta. Funciona sem internet (o que for
-  anotado sobe quando a internet voltar). Veja `docs/sincronizar.md`.
-- **Planos:** 3 dias grátis; depois mensal (R$ 14,90 no 1º mês, depois R$ 19,90) ou anual (R$ 149,90, Pix ou cartão).
-
-Sem conta ligada (modo de teste), as contas ficam só no celular de quem usa.
+- **Grátis.** Sem assinatura e sem cadastro.
+- **Minha conta (opcional): entrar com o Google.** O Caderninho guarda tudo numa planilha no seu Google Drive
+  (pasta "Caderninho de Fiado"). O que você mudar na planilha aparece no app; em outro celular, é só entrar com o
+  mesmo Google que tudo volta. Sem entrar, as contas ficam só no celular. Veja `docs/google.md`.
 
 ## Ligar a publicação (uma vez só)
 
